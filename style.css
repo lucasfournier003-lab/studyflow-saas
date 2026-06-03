@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>StudyFlow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: radial-gradient(circle at top, #1e293b, #0f172a);
+    color: white;
+}
+
+/* ===== LAYOUT ===== */
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.menu a {
+    display: block;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* BUTTON */
+button {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+/* FORM */
+form {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.06);
+    color: white;
+    outline: none;
+}
+
+/* TASKS */
+.task {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.08);
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-right: 10px;
+}
+
+.school { background: #2563eb; }
+.personal { background: #16a34a; }
+.work { background: #f59e0b; }
+
+.actions a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: white;
+    opacity: 0.7;
+}
+
+.actions a:hover {
+    opacity: 1;
+}
+
+/* DONE STYLE */
+.done {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+small {
+    opacity: 0.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div>
+            <div class="logo">⚡ StudyFlow</div>
+
+            <div class="menu">
+                <a href="#">📊 Dashboard</a>
+                <a href="#">📅 Planning</a>
+                <a href="#">🎯 Objectifs</a>
+                <a href="#">⚙️ Paramètres</a>
+            </div>
+        </div>
+
+        <a href="/logout">🚪 Déconnexion</a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Bienvenue {{ user }} 👋</h1>
+        </div>
+
+        <p style="opacity:0.7;">Voici ton espace de productivité</p>
+
+        <!-- FORM -->
+        <form method="POST" action="/add_task">
+
+            <input type="text" name="task" placeholder="Nouvelle tâche..." required>
+
+            <select name="category">
+                <option value="School">🎓 École</option>
+                <option value="Personal">🧠 Personnel</option>
+                <option value="Work">💼 Travail</option>
+            </select>
+
+            <select name="duration">
+                <option value="5">5 min</option>
+                <option value="10">10 min</option>
+                <option value="30">30 min</option>
+                <option value="60">1h</option>
+                <option value="120">2h</option>
+            </select>
+
+            <button>Ajouter</button>
+
+        </form>
+
+        <!-- TASKS -->
+        {% for task in tasks %}
+
+        <div class="task">
+
+            <div>
+
+                {% if task[2] == "School" %}
+                    <span class="badge school">École</span>
+                {% elif task[2] == "Personal" %}
+                    <span class="badge personal">Personnel</span>
+                {% else %}
+                    <span class="badge work">Travail</span>
+                {% endif %}
+
+                {% if task[4] == 1 %}
+                    <span class="done">{{ task[1] }}</span>
+                {% else %}
+                    <span>{{ task[1] }}</span>
+                {% endif %}
+
+                <small>⏱ {{ task[3] }} min</small>
+
+            </div>
+
+            <div class="actions">
+                <a href="/done_task/{{ task[0] }}">✔</a>
+                <a href="/delete_task/{{ task[0] }}">🗑</a>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

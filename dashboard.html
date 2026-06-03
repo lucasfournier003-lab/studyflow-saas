@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>StudyFlow</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+    background:rgba(255,255,255,0.05);
+}
+
+.logout{
+    color:white;
+    text-decoration:none;
+    background:#ef4444;
+    padding:8px 12px;
+    border-radius:10px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+/* FORM */
+form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+input, select{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+input{ flex:2; }
+select{ flex:1; }
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+/* TASK CARD */
+.task{
+    margin-top:15px;
+    padding:15px;
+    background:rgba(255,255,255,0.06);
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* CATEGORY */
+.badge{
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:12px;
+    margin-right:10px;
+}
+
+.school{background:#2563eb;}
+.personal{background:#16a34a;}
+.work{background:#f59e0b;}
+
+/* DONE / NOT DONE */
+.done{
+    text-decoration:line-through;
+    opacity:0.5;
+}
+
+.notdone{
+    color:white;
+}
+
+/* IMPORTANT VISUAL FIX */
+.status-done{
+    color:#22c55e;   /* vert */
+    font-weight:bold;
+}
+
+.status-todo{
+    color:#f87171;   /* rouge */
+    font-weight:bold;
+}
+
+.actions a{
+    color:white;
+    margin-left:10px;
+    text-decoration:none;
+}
+
+.actions a:hover{
+    opacity:0.7;
+}
+
+small{
+    opacity:0.6;
+    margin-left:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="topbar">
+    <h2>⚡ StudyFlow</h2>
+    <a class="logout" href="/logout">Déconnexion</a>
+</div>
+
+<div class="container">
+
+<h3>Bienvenue {{ user }} 👋</h3>
+
+<!-- ADD TASK -->
+<form method="POST" action="/add_task">
+
+    <input type="text" name="task" placeholder="Écrire une tâche..." required>
+
+    <select name="category" required>
+        <option value="School">École</option>
+        <option value="Personal">Personnel</option>
+        <option value="Work">Travail</option>
+    </select>
+
+    <select name="duration" required>
+        <option value="5">5 min</option>
+        <option value="10">10 min</option>
+        <option value="30">30 min</option>
+        <option value="60">1h</option>
+        <option value="120">2h</option>
+    </select>
+
+    <button>Ajouter</button>
+
+</form>
+
+<!-- TASKS -->
+{% for task in tasks %}
+
+<div class="task">
+
+    <div>
+
+        <!-- CATEGORY -->
+        {% if task[2] == "School" %}
+            <span class="badge school">École</span>
+        {% elif task[2] == "Personal" %}
+            <span class="badge personal">Personnel</span>
+        {% else %}
+            <span class="badge work">Travail</span>
+        {% endif %}
+
+        <!-- TASK STATUS -->
+        {% if task[4] == 1 %}
+            <span class="status-done">✔ Terminé</span>
+            <span class="done">{{ task[1] }}</span>
+        {% else %}
+            <span class="status-todo">⏳ À faire</span>
+            <span class="notdone">{{ task[1] }}</span>
+        {% endif %}
+
+        <small>⏱ {{ task[3] }} min</small>
+
+    </div>
+
+    <div class="actions">
+        <a href="/done_task/{{ task[0] }}">✔</a>
+        <a href="/delete_task/{{ task[0] }}">🗑</a>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

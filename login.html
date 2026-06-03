@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>StudyFlow Login</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 40px;
+    border-radius: 20px;
+    width: 320px;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+input {
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#2563eb;
+}
+
+h2 { margin-bottom: 20px; }
+
+hr {
+    margin: 20px 0;
+    opacity: 0.2;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>⚡ StudyFlow</h2>
+
+<form method="POST" action="/login">
+    <input name="username" placeholder="Pseudo">
+    <input name="password" type="password" placeholder="Mot de passe">
+    <button>Connexion</button>
+</form>
+
+<hr>
+
+<form method="POST" action="/register">
+    <input name="username" placeholder="Créer pseudo">
+    <input name="password" type="password" placeholder="Créer mot de passe">
+    <button>Créer compte</button>
+</form>
+
+</div>
+
+</body>
+</html>
